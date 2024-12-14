@@ -1,0 +1,62 @@
+"use client";
+
+import Container from "@mui/material/Container";
+import Typography from "@mui/material/Typography";
+import Box from "@mui/material/Box";
+import Grid from "@mui/material/Grid";
+import Button from "@mui/material/Button";
+import Link from "next/link";
+
+interface TopNavContent {
+  title: string;
+  items: Array<{
+    label: string;
+    description: string;
+    href: string;
+  }>;
+}
+
+interface TopNavProps {
+  content?: TopNavContent;
+}
+
+const TopNav: React.FC<TopNavProps> = ({ content }) => {
+  if (!content) return null;
+
+  return (
+    <Container maxWidth="sm" sx={{ textAlign: "center", mt: 5 }}>
+      <Typography variant="h4" gutterBottom>
+        {content.title}
+      </Typography>
+      <Box mt={3}>
+        <Grid container spacing={2}>
+          {content.items.map((item, index) => (
+            <Grid item xs={12} key={index}>
+              <Link href={item.href} passHref>
+                <Button
+                  variant="outlined"
+                  fullWidth
+                  sx={{
+                    display: "flex",
+                    flexDirection: "column",
+                    alignItems: "flex-start",
+                    textTransform: "none",
+                    justifyContent: "flex-start",
+                    padding: 2,
+                  }}
+                >
+                  <Typography variant="h6">{item.label}</Typography>
+                  <Typography variant="body2" color="textSecondary">
+                    {item.description}
+                  </Typography>
+                </Button>
+              </Link>
+            </Grid>
+          ))}
+        </Grid>
+      </Box>
+    </Container>
+  );
+};
+
+export default TopNav;
