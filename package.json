@@ -2,6 +2,7 @@
   "name": "xiangqi-fi",
   "version": "0.1.0",
   "private": true,
+  "type": "module",
   "scripts": {
     "dev": "next dev --turbopack",
     "build": "next build",
@@ -19,10 +20,13 @@
     "@mui/icons-material": "^6.1.9",
     "@mui/material": "^6.1.9",
     "@mui/material-nextjs": "^6.1.9",
+    "i18next": "^24.1.0",
     "mobile-detect": "^1.4.5",
     "next": "15.0.3",
+    "next-i18next": "^15.4.0",
     "react": "19.0.0-rc-66855b96-20241106",
-    "react-dom": "19.0.0-rc-66855b96-20241106"
+    "react-dom": "19.0.0-rc-66855b96-20241106",
+    "react-i18next": "^15.2.0"
   },
   "devDependencies": {
     "@types/node": "^20",

@@ -1,9 +1,9 @@
 "use client";
 
 import React, { useState } from "react";
-import TopNavigation from "./TopNavigation";
-import BottomNavigation from "./BottomNavigation";
-import { menuItems } from "../../config/mobileMenuConfig";
+import TopNavigation from "../components/mobile/TopNavigation";
+import BottomNavigation from "../components/mobile/BottomNavigation";
+import { menuItems } from "../config/mobileMenuConfig";
 
 export const MobileUI = () => {
   const [selectedMenuKey, setSelectedMenuKey] = useState("home");
