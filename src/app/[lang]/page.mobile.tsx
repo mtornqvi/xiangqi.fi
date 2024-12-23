@@ -4,7 +4,7 @@ import React, { useState } from "react";
 import TopNavigation from "../components/mobile/TopNavigation";
 import BottomNavigation from "../components/mobile/BottomNavigation";
 import { topMenuItems } from "../config/mobileMenuConfig";
-import { Lang } from "@/config/languageConfig";
+import { Lang } from "@/app/config/languageConfig";
 
 interface MobileUIProps {
   lang: Lang;

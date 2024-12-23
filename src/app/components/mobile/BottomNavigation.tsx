@@ -8,8 +8,8 @@ import GroupsIcon from "@mui/icons-material/Groups";
 import EventIcon from "@mui/icons-material/Event";
 import ExtensionIcon from "@mui/icons-material/Extension";
 import InfoIcon from "@mui/icons-material/Info";
-import { Lang, LocalizedString } from "@/config/languageConfig";
-import { bottomMenuItems } from "../../config/mobileMenuConfig";
+import { Lang, LocalizedString } from "@/app/config/languageConfig";
+import { bottomMenuItems } from "@/app/config/mobileMenuConfig";
 
 // Ensure bottomMenuItems label is properly typed
 interface MenuItem {

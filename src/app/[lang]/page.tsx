@@ -2,7 +2,7 @@ import { headers } from "next/headers";
 import MobileDetect from "mobile-detect";
 import { DesktopUI } from "./page.desktop";
 import { MobileUI } from "./page.mobile";
-import { Lang } from "@/config/languageConfig";
+import { Lang } from "@/app/config/languageConfig";
 
 // In nextJS 15 params are always promises
 interface PageProps {

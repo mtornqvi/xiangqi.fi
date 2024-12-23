@@ -6,7 +6,7 @@ import Box from "@mui/material/Box";
 import Grid from "@mui/material/Grid";
 import Button from "@mui/material/Button";
 import Link from "next/link";
-import { Lang, LocalizedString } from "@/config/languageConfig";
+import { Lang, LocalizedString } from "@/app/config/languageConfig";
 
 interface TopNavContent {
   title: LocalizedString;
