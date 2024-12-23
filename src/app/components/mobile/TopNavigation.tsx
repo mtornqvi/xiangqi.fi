@@ -6,7 +6,7 @@ import Box from "@mui/material/Box";
 import Grid from "@mui/material/Grid";
 import Button from "@mui/material/Button";
 import Link from "next/link";
-import { languageConfig, LocalizedString } from "@/config/languageConfig";
+import { Lang, LocalizedString } from "@/config/languageConfig";
 
 interface TopNavContent {
   title: LocalizedString;
@@ -19,16 +19,16 @@ interface TopNavContent {
 
 interface TopNavProps {
   content?: TopNavContent;
-  locale: (typeof languageConfig.locales)[number];
+  lang: Lang;
 }
 
-const TopNav: React.FC<TopNavProps> = ({ content, locale }) => {
+const TopNav: React.FC<TopNavProps> = ({ content, lang }) => {
   if (!content) return null;
 
   return (
     <Container maxWidth="sm" sx={{ textAlign: "center", mt: 5 }}>
       <Typography variant="h4" gutterBottom>
-        {content.title[locale]}
+        {content.title[lang]}
       </Typography>
       <Box mt={3}>
         <Grid container spacing={2}>
@@ -47,9 +47,9 @@ const TopNav: React.FC<TopNavProps> = ({ content, locale }) => {
                     padding: 2,
                   }}
                 >
-                  <Typography variant="h6">{item.label[locale]}</Typography>
+                  <Typography variant="h6">{item.label[lang]}</Typography>
                   <Typography variant="body2" color="textSecondary">
-                    {item.description[locale]}
+                    {item.description[lang]}
                   </Typography>
                 </Button>
               </Link>

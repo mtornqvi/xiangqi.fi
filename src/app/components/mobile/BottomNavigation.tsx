@@ -8,7 +8,7 @@ import GroupsIcon from "@mui/icons-material/Groups";
 import EventIcon from "@mui/icons-material/Event";
 import ExtensionIcon from "@mui/icons-material/Extension";
 import InfoIcon from "@mui/icons-material/Info";
-import { languageConfig, LocalizedString } from "@/config/languageConfig";
+import { Lang, LocalizedString } from "@/config/languageConfig";
 import { bottomMenuItems } from "../../config/mobileMenuConfig";
 
 // Ensure bottomMenuItems label is properly typed
@@ -28,10 +28,10 @@ const iconMap: Record<string, React.ReactNode> = {
 
 interface BottomNavProps {
   onChange: (key: string) => void;
-  locale: (typeof languageConfig.locales)[number];
+  lang: Lang;
 }
 
-const BottomNav: React.FC<BottomNavProps> = ({ onChange, locale }) => {
+const BottomNav: React.FC<BottomNavProps> = ({ onChange, lang }) => {
   const [value, setValue] = React.useState(0);
 
   const handleValueChange = (
@@ -52,7 +52,7 @@ const BottomNav: React.FC<BottomNavProps> = ({ onChange, locale }) => {
       {bottomMenuItems.map((item: MenuItem) => (
         <BottomNavigationAction
           key={item.key}
-          label={item.label[locale]}
+          label={item.label[lang]}
           icon={iconMap[item.key]} // Map the key to the corresponding icon
         />
       ))}

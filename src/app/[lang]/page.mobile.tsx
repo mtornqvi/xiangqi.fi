@@ -4,13 +4,13 @@ import React, { useState } from "react";
 import TopNavigation from "../components/mobile/TopNavigation";
 import BottomNavigation from "../components/mobile/BottomNavigation";
 import { topMenuItems } from "../config/mobileMenuConfig";
-import { languageConfig } from "@/config/languageConfig";
+import { Lang } from "@/config/languageConfig";
 
 interface MobileUIProps {
-  locale: (typeof languageConfig.locales)[number];
+  lang: Lang;
 }
 
-export const MobileUI: React.FC<MobileUIProps> = ({ locale }) => {
+export const MobileUI: React.FC<MobileUIProps> = ({ lang }) => {
   const [selectedMenuKey, setSelectedMenuKey] = useState("home");
 
   const handleNavigationChange = (key: string) => {
@@ -25,9 +25,9 @@ export const MobileUI: React.FC<MobileUIProps> = ({ locale }) => {
     <>
       <TopNavigation
         content={selectedMenu?.topNavigationContent}
-        locale={locale}
+        lang={lang}
       />
-      <BottomNavigation onChange={handleNavigationChange} locale={locale} />
+      <BottomNavigation onChange={handleNavigationChange} lang={lang} />
     </>
   );
 };

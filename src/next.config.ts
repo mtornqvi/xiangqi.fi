@@ -10,15 +10,10 @@ const nextConfig: NextConfig = {
   // with only the necessary Node.js modules and places everything into the .next/standalone
   // directory during the build process. This ensures your app is more portable.
   output: 'standalone',
+  // For Docker deployments, it seems locales are required (so fi-FI instead of fi etc.)
   i18n: {
     locales: ["fi-FI", "en-US", "zh-CN"],
     defaultLocale: "fi-FI",
-    domains: [
-      {
-        domain: "xiangqi.fi",
-        defaultLocale: "fi-FI",
-      },
-    ],
   },
 };
 

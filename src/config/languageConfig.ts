@@ -1,9 +1,8 @@
-export const languageConfig = {
-  defaultLocale: "fi",
-  locales: ["fi", "en", "zh"],
+export const defaultLangs = "fi";
+export const langs = ["fi", "en", "zh"];
+
+export type LocalizedString = {
+  [key in (typeof langs)[number]]: string;
 };
 
-// Define the LocalizedString type dynamically from the locales
-export type LocalizedString = {
-  [key in (typeof languageConfig.locales)[number]]: string;
-};
+export type Lang = typeof langs[number];
