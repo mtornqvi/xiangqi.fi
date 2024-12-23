@@ -1,7 +1,4 @@
-// Note : This file is used to wrap the entire application with the ThemeProvider and AppRouterCacheProvider.
-// Integrating MUI with Next.js requires a ThemeProvider to be wrapped around the entire application.
 import type { Metadata } from "next";
-
 import type { PropsWithChildren } from "react";
 
 import { Roboto } from "next/font/google";
@@ -21,12 +18,14 @@ const roboto = Roboto({
   variable: "--font-roboto",
 });
 
-export default function RootLayout(props: PropsWithChildren<object>) {
+export default function RootLayout({ children }: PropsWithChildren<object>) {
   return (
     <html lang="en">
       <body className={roboto.variable}>
         <AppRouterCacheProvider>
-          <ThemeProvider theme={theme}>{props.children}</ThemeProvider>
+          <ThemeProvider theme={theme}>
+            {children}
+          </ThemeProvider>
         </AppRouterCacheProvider>
       </body>
     </html>

@@ -1,5 +1,6 @@
 import type { NextConfig } from "next";
 
+
 // Note: docker doesn't seem to like importing from other files here
 const nextConfig: NextConfig = {
   // The standalone output mode creates a self-contained, minimal build
