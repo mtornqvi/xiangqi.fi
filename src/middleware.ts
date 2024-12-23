@@ -1,6 +1,8 @@
 import { NextRequest, NextResponse } from 'next/server';
 
 const PUBLIC_FILE = /\.(.*)$/; // Regex to exclude public files like _next, static, etc.
+// Read the public URL from an environment variable
+const PUBLIC_URL = process.env.NEXT_PUBLIC_APP_URL || 'http://localhost:3000'; 
 
 // Define locales and defaultLocale
 const locales = ['fi', 'en', 'zh'];
@@ -15,31 +17,38 @@ function getLocale(request: NextRequest): string {
 }
 
 export function middleware(request: NextRequest) {
-  // DEBUGGING
-  console.log("middleware is running");
-
   const { nextUrl } = request;
+
+  // DEBUGGING
+  console.log("Time is now:", new Date().toISOString());
+  console.log('Request URL:', request.url);
+  console.log('Request Headers:', JSON.stringify([...request.headers.entries()], null, 2));
+
   const pathname = nextUrl.pathname;
 
   // Skip public files, API routes, or already localized routes
   if (
-    PUBLIC_FILE.test(pathname) ||
-    pathname.startsWith('/api') ) 
-  {
-    console.log("Skipping middleware for:", pathname);
+    PUBLIC_FILE.test(pathname) || 
+    pathname.startsWith('/api') || 
+    locales.some((locale) => pathname.startsWith(`/${locale}`))
+  ) {
     return NextResponse.next();
   }
 
   // Get user's preferred locale or fallback to default
   const locale = getLocale(request);
-  // DEBUGGING
-  console.log("Locale determined:", locale);
 
-  // Redirect to locale-specific path if not already localized
+  // Redirect only if the pathname is not already localized
   if (!locales.some((locale) => pathname.startsWith(`/${locale}`))) {
-    const redirectUrl = new URL(`/${locale}`, nextUrl.origin);
+    // Use PUBLIC_URL for the redirect
+    const redirectUrl = new URL(`/${locale}${pathname}`, PUBLIC_URL);
+
     // DEBUGGING
-    console.log("Redirecting to:", redirectUrl.toString());
+    console.log('pathname:', pathname);
+    console.log('locale:', locale);
+    console.log('PUBLIC_URL:', PUBLIC_URL);
+    console.log('redirectUrl:', redirectUrl.toString());
+    
     return NextResponse.redirect(redirectUrl);
   }
 

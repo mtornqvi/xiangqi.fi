@@ -37,7 +37,9 @@ RUN pnpm install --prod
 # Copy the built application and necessary files from the builder stage
 COPY --from=builder-stage /app-build/.next ./.next
 COPY --from=builder-stage /app-build/public ./public
-COPY --from=builder-stage /app-build/next.config.ts ./next.config.ts
+COPY --from=builder-stage /app-build/src/next.config.ts ./next.config.ts
+COPY --from=builder-stage /app-build/src/config ./config
+COPY --from=builder-stage /app-build/.env.production .env.production
 
 # Expose the desired port (8082)
 EXPOSE 8082

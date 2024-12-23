@@ -32,6 +32,21 @@ pnpm add @mui/material-nextjs @emotion/cache
 pnpm install -D prettier eslint-config-prettier eslint-plugin-prettier
 ```
 
+## Configuration files
+
+These files must be located at /src/ folder.
+
+### next.config.ts
+
+i18n: {
+defaultLocale: 'fi',
+locales: ['fi', 'en', 'zh'],
+},
+
+### middleware.ts
+
+Directing from /[non-locale] to /fi
+
 ## Learn More
 
 To learn more about Next.js, take a look at the following resources:

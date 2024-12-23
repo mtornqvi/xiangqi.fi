@@ -8,7 +8,8 @@
     "build": "next build",
     "build:docker": "docker image prune; docker build -t xiangqi-fi-app .",
     "start": "next start -p 8082",
-    "start:docker": "docker stop xiangqi-fi; docker rm xiangqi-fi; docker run -d --restart unless-stopped --name xiangqi-fi -p 8082:8082 xiangqi-fi-app",
+    "start:9000": "next start -p 9000",
+    "start:docker": "docker stop xiangqi-fi; docker rm xiangqi-fi; docker run --env-file .env.production -d --restart unless-stopped --name xiangqi-fi -p 8082:8082 xiangqi-fi-app",
     "lint": "next lint",
     "format": "prettier --write ."
   },

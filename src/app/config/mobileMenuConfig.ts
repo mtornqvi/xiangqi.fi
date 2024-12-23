@@ -1,38 +1,98 @@
-export const menuItems = [
+export const topMenuItems = [
   {
     key: "home",
-    label: "Home",
+    label: {
+      en: "Home",
+      fi: "Etusivu",
+      zh: "首页",
+    },
     topNavigationContent: {
-      title: "Welcome to Xiangqi.fi",
+      title: {
+        en: "Welcome to Xiangqi.fi",
+        fi: "Tervetuloa Xiangqi.fi-sivustolle",
+        zh: "欢迎来到Xiangqi.fi",
+      },
       items: [
         {
-          label: "Where is Xiangqi played in Finland?",
-          description: "Find locations for games",
+          label: {
+            en: "Where is Xiangqi played in Finland?",
+            fi: "Missä Xiangqia pelataan Suomessa?",
+            zh: "芬兰哪里可以玩象棋?",
+          },
+          description: {
+            en: "Find locations for games",
+            fi: "Etsi pelipaikkoja",
+            zh: "查找比赛地点",
+          },
           href: "/locations",
         },
         {
-          label: "Register for games",
-          description: "Sign up for games",
+          label: {
+            en: "Register for games",
+            fi: "Ilmoittaudu peleihin",
+            zh: "报名参加比赛",
+          },
+          description: {
+            en: "Sign up for games",
+            fi: "Ilmoittaudu peleihin",
+            zh: "报名参加比赛",
+          },
           href: "/register",
         },
-        { label: "News", description: "Latest updates", href: "/news" },
+        {
+          label: {
+            en: "News",
+            fi: "Uutiset",
+            zh: "新闻",
+          },
+          description: {
+            en: "Latest updates",
+            fi: "Viimeisimmät päivitykset",
+            zh: "最新更新",
+          },
+          href: "/news",
+        },
       ],
     },
   },
   {
     key: "membership",
-    label: "Membership",
+    label: {
+      en: "Membership",
+      fi: "Jäsenyys",
+      zh: "会员",
+    },
     topNavigationContent: {
-      title: "Membership Information",
+      title: {
+        en: "Membership Information",
+        fi: "Jäsenyystiedot",
+        zh: "会员信息",
+      },
       items: [
         {
-          label: "Member Registry",
-          description: "View member list",
+          label: {
+            en: "Member Registry",
+            fi: "Jäsenluettelo",
+            zh: "会员名录",
+          },
+          description: {
+            en: "View member list",
+            fi: "Näytä jäsenten lista",
+            zh: "查看会员列表",
+          },
           href: "/member-registry",
         },
         {
-          label: "Contact Information",
-          description: "Reach out to us",
+          label: {
+            en: "Contact Information",
+            fi: "Yhteystiedot",
+            zh: "联系信息",
+          },
+          description: {
+            en: "Reach out to us",
+            fi: "Ota yhteyttä",
+            zh: "联系我们",
+          },
           href: "/contact",
         },
       ],
@@ -40,83 +100,215 @@ export const menuItems = [
   },
   {
     key: "events",
-    label: "Events",
+    label: {
+      en: "Events",
+      fi: "Tapahtumat",
+      zh: "活动",
+    },
     topNavigationContent: {
-      title: "Upcoming Events",
+      title: {
+        en: "Upcoming Events",
+        fi: "Tulevat Tapahtumat",
+        zh: "即将来临的活动",
+      },
       items: [
         {
-          label: "Event Calendar",
-          description: "View the schedule",
+          label: {
+            en: "Event Calendar",
+            fi: "Tapahtumakalenteri",
+            zh: "活动日历",
+          },
+          description: {
+            en: "View the schedule",
+            fi: "Näytä aikataulu",
+            zh: "查看日程",
+          },
           href: "/calendar",
         },
         {
-          label: "Results",
-          description: "Check game results",
+          label: {
+            en: "Results",
+            fi: "Tulokset",
+            zh: "结果",
+          },
+          description: {
+            en: "Check game results",
+            fi: "Tarkista pelitulokset",
+            zh: "查看比赛结果",
+          },
           href: "/results",
         },
         {
-          label: "Rankings",
-          description: "Player rankings",
+          label: {
+            en: "Rankings",
+            fi: "Rankkaukset",
+            zh: "排名",
+          },
+          description: {
+            en: "Player rankings",
+            fi: "Pelaajan rankkaukset",
+            zh: "玩家排名",
+          },
           href: "/rankings",
         },
-        { label: "Articles", description: "Read articles", href: "/articles" },
+        {
+          label: {
+            en: "Articles",
+            fi: "Artikkelit",
+            zh: "文章",
+          },
+          description: {
+            en: "Read articles",
+            fi: "Lue artikkeleita",
+            zh: "阅读文章",
+          },
+          href: "/articles",
+        },
       ],
     },
   },
   {
     key: "game-resources",
-    label: "Game Resources",
+    label: {
+      en: "Game Resources",
+      fi: "Pelin Resurssit",
+      zh: "游戏资源",
+    },
     topNavigationContent: {
-      title: "Learn and Play",
+      title: {
+        en: "Learn and Play",
+        fi: "Opi ja Pelaa",
+        zh: "学习和玩",
+      },
       items: [
         {
-          label: "Game Introduction",
-          description: "Overview of the game",
+          label: {
+            en: "Game Introduction",
+            fi: "Pelin Esittely",
+            zh: "游戏介绍",
+          },
+          description: {
+            en: "Overview of the game",
+            fi: "Pelin Yleiskatsaus",
+            zh: "游戏概述",
+          },
           href: "/introduction",
         },
         {
-          label: "Presentations",
-          description: "Explore presentations",
+          label: {
+            en: "Presentations",
+            fi: "Esitykset",
+            zh: "演示",
+          },
+          description: {
+            en: "Explore presentations",
+            fi: "Tutki esityksiä",
+            zh: "探索演示",
+          },
           href: "/presentations",
         },
         {
-          label: "Play Against Computer",
-          description: "Practice online",
+          label: {
+            en: "Play Against Computer",
+            fi: "Pelaa Tietokonetta Vastaan",
+            zh: "与电脑对战",
+          },
+          description: {
+            en: "Practice online",
+            fi: "Harjoittele verkossa",
+            zh: "在线练习",
+          },
           href: "/play-vs-computer",
         },
         {
-          label: "Openings",
-          description: "Study game openings",
+          label: {
+            en: "Openings",
+            fi: "Avaus",
+            zh: "开局",
+          },
+          description: {
+            en: "Study game openings",
+            fi: "Opettele pelin avauksia",
+            zh: "学习开局",
+          },
           href: "/openings",
         },
         {
-          label: "Opening Booklets",
-          description: "Download resources",
+          label: {
+            en: "Opening Booklets",
+            fi: "Avauskirjaset",
+            zh: "开局小册子",
+          },
+          description: {
+            en: "Download resources",
+            fi: "Lataa resursseja",
+            zh: "下载资源",
+          },
           href: "/opening-booklets",
         },
         {
-          label: "Game Database",
-          description: "Browse games",
+          label: {
+            en: "Game Database",
+            fi: "Pelitietokanta",
+            zh: "游戏数据库",
+          },
+          description: {
+            en: "Browse games",
+            fi: "Selaa pelejä",
+            zh: "浏览游戏",
+          },
           href: "/game-database",
         },
         {
-          label: "Pairing Tables",
-          description: "View pairing details",
+          label: {
+            en: "Pairing Tables",
+            fi: "Pelitapaus-taulukot",
+            zh: "配对表",
+          },
+          description: {
+            en: "View pairing details",
+            fi: "Näytä paritustiedot",
+            zh: "查看配对详情",
+          },
           href: "/pairing-tables",
         },
         {
-          label: "Competition Rules",
-          description: "Learn competition rules",
+          label: {
+            en: "Competition Rules",
+            fi: "Kilpailusäännöt",
+            zh: "比赛规则",
+          },
+          description: {
+            en: "Learn competition rules",
+            fi: "Opettele kilpailusäännöt",
+            zh: "学习比赛规则",
+          },
           href: "/competition-rules",
         },
         {
-          label: "Endgame Exercises",
-          description: "Sharpen your skills",
+          label: {
+            en: "Endgame Exercises",
+            fi: "Loppupelin Harjoitukset",
+            zh: "残局练习",
+          },
+          description: {
+            en: "Sharpen your skills",
+            fi: "Teroita taitojasi",
+            zh: "提升技能",
+          },
           href: "/endgame-exercises",
         },
         {
-          label: "Literature",
-          description: "Recommended reading",
+          label: {
+            en: "Literature",
+            fi: "Kirjallisuus",
+            zh: "文献",
+          },
+          description: {
+            en: "Recommended reading",
+            fi: "Suositeltavaa lukemista",
+            zh: "推荐阅读",
+          },
           href: "/literature",
         },
       ],
@@ -124,13 +316,88 @@ export const menuItems = [
   },
   {
     key: "about",
-    label: "About",
+    label: {
+      en: "About",
+      fi: "Tietoja",
+      zh: "关于",
+    },
     topNavigationContent: {
-      title: "About Kiisys ry.",
+      title: {
+        en: "About FXA",
+        fi: "Tietoa Kiisys ry:stä",
+        zh: "关于芬兰象棋协会",
+      },
       items: [
-        { label: "Kiisys ry.", description: "Learn about us", href: "/about" },
-        { label: "Links", description: "Useful resources", href: "/links" },
+        {
+          label: {
+            en: "Finnish Xiangqi Association",
+            fi: "Kiisys ry.",
+            zh: "芬兰象棋协会",
+          },
+          description: {
+            en: "Learn about us",
+            fi: "Tutustu meihin",
+            zh: "了解我们",
+          },
+          href: "/about",
+        },
+        {
+          label: {
+            en: "Links",
+            fi: "Linkit",
+            zh: "链接",
+          },
+          description: {
+            en: "Useful resources",
+            fi: "Hyödyllisiä resursseja",
+            zh: "有用资源",
+          },
+          href: "/links",
+        },
       ],
+    },
+  },
+];
+
+export const bottomMenuItems = [
+  {
+    key: "home",
+    label: {
+      en: "Home",
+      fi: "Etusivu",
+      zh: "首页",
+    },
+  },
+  {
+    key: "membership",
+    label: {
+      en: "Membership",
+      fi: "Jäsenyys",
+      zh: "会员",
+    },
+  },
+  {
+    key: "events",
+    label: {
+      en: "Events",
+      fi: "Tapahtumat",
+      zh: "活动",
+    },
+  },
+  {
+    key: "game-resources",
+    label: {
+      en: "Game Resources",
+      fi: "Peliresursseja",
+      zh: "游戏资源",
+    },
+  },
+  {
+    key: "about",
+    label: {
+      en: "About",
+      fi: "Tietoja",
+      zh: "关于我们",
     },
   },
 ];

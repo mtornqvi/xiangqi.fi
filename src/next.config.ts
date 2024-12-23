@@ -1,9 +1,10 @@
 import type { NextConfig } from "next";
+import { languageConfig } from "./config/languageConfig";
 
 const nextConfig: NextConfig = {
   i18n: {
-    defaultLocale: 'fi',
-    locales: ['fi', 'en', 'zh'],
+    defaultLocale: languageConfig.defaultLocale,
+    locales: languageConfig.locales,
   },
 };
 
