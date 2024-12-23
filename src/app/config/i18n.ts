@@ -14,14 +14,14 @@ i18n
       escapeValue: false,
     },
     backend: {
-      loadPath: '/locales/{{lng}}/{{ns}}.json', // The correct path pattern for your translation files
+      // lng is not really a string, so using String function to convert it to string
+      loadPath: (lng: string) => {
+        const language = String(lng).split('-')[0]; 
+        return `/locales/${language}/{{ns}}.json`; // Use the split language code in the load path
+      },
     },
     ns: ['common'], // The namespaces in translation files
     defaultNS: 'common', // The default namespace
-    detection: {
-      order: ['navigator'],
-      lookupLanguage: (lng : string) => lng.split('-')[0], // This splits 'fi-FI' into 'fi'
-    },
   });
 
 export default i18n;
