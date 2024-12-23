@@ -38,6 +38,7 @@ RUN pnpm install --prod
 COPY --from=builder-stage /app-build/.next ./.next
 COPY --from=builder-stage /app-build/public ./public
 COPY --from=builder-stage /app-build/src/next.config.ts ./next.config.ts
+COPY --from=builder-stage /app-build/src/middleware.ts ./middleware.ts
 COPY --from=builder-stage /app-build/.env.production .env.production
 
 # Expose the desired port (8082)

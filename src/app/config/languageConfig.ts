@@ -1,4 +1,4 @@
-export const defaultLangs = "fi";
+export const defaultLang = "fi";
 export const langs = ["fi", "en", "zh"];
 
 export type LocalizedString = {
