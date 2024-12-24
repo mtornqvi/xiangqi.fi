@@ -1,15 +1,15 @@
 "use client";
 
-import React, { useState } from 'react';
-import { Menu, MenuItem, IconButton, Tooltip } from '@mui/material';
-import Image from 'next/image';
-import GlobeIcon from '@mui/icons-material/Public'; // For the globe icon
+import React, { useState } from "react";
+import { Menu, MenuItem, IconButton, Tooltip } from "@mui/material";
+import Image from "next/image";
+import GlobeIcon from "@mui/icons-material/Public"; // For the globe icon
 
 // Define available languages
 const languages = [
-  { code: 'fi-FI', label: 'Suomi', flag: '/flags/fi.svg' },
-  { code: 'en-US', label: 'English', flag: '/flags/gb.svg' },
-  { code: 'zh-CN', label: '中文', flag: '/flags/cn.svg' },
+  { code: "fi-FI", label: "Suomi", flag: "/flags/fi.svg" },
+  { code: "en-US", label: "English", flag: "/flags/gb.svg" },
+  { code: "zh-CN", label: "中文", flag: "/flags/cn.svg" },
 ];
 
 // Props for language switcher (if needed)
@@ -53,20 +53,20 @@ const LanguageSwitcher: React.FC<LanguageSwitcherProps> = ({
         keepMounted
       >
         {languages.map((lang) => (
-            <MenuItem 
-            key={lang.code} 
+          <MenuItem
+            key={lang.code}
             onClick={() => handleLanguageChange(lang.code)}
-           selected={lang.code === currentLanguage} // Highlight the current language
+            selected={lang.code === currentLanguage} // Highlight the current language
           >
-              <Image
-                src={lang.flag}
-                alt={lang.label}
-                width={20}
-                height={15}
-                style={{ marginRight: 10 }}
-              />
-              {lang.label}
-            </MenuItem>
+            <Image
+              src={lang.flag}
+              alt={lang.label}
+              width={20}
+              height={15}
+              style={{ marginRight: 10 }}
+            />
+            {lang.label}
+          </MenuItem>
         ))}
       </Menu>
     </>

@@ -5,4 +5,4 @@ export type LocalizedString = {
   [key in (typeof langs)[number]]: string;
 };
 
-export type Lang = typeof langs[number];
+export type Lang = (typeof langs)[number];

@@ -6,12 +6,10 @@ import Typography from "@mui/material/Typography";
 import { useMediaQuery, useTheme } from "@mui/material";
 
 interface MoveListProps {
-  moves : string[];
+  moves: string[];
 }
 
-export const MoveList = ({
-  moves,
-} : MoveListProps) => {
+export const MoveList = ({ moves }: MoveListProps) => {
   const theme = useTheme();
   const isXs = useMediaQuery(theme.breakpoints.down("sm"));
 

@@ -7,7 +7,7 @@ import Link from "next/link";
 import { Lang, LocalizedString } from "@/app/config/languageConfig";
 import i18n from "@/app/config/i18n";
 import LanguageSwitcher from "@/app/components/mobile/LanguageSwitcher";
-import { usePathname, useRouter } from 'next/navigation';
+import { usePathname, useRouter } from "next/navigation";
 
 interface TopNavContent {
   title: LocalizedString;
@@ -50,7 +50,7 @@ const TopNav: React.FC<TopNavProps> = ({ content, lang }) => {
             {content.title[lang]}
           </Typography>
         </Grid>
-        <Grid item xs={2}> 
+        <Grid item xs={2}>
           <LanguageSwitcher
             currentLanguage={i18n.language} // Pass the current language
             onLanguageChange={handleLanguageChange} // Handle language change

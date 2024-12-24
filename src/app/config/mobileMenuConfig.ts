@@ -223,7 +223,7 @@ export const topMenuItems = [
         {
           label: {
             en: "Openings",
-            fi: "Avaus",
+            fi: "Avauksia",
             zh: "开局",
           },
           description: {
@@ -241,7 +241,7 @@ export const topMenuItems = [
           },
           description: {
             en: "Download resources",
-            fi: "Lataa resursseja",
+            fi: "Lataa materiaalia",
             zh: "下载资源",
           },
           href: "/opening-booklets",
@@ -262,12 +262,12 @@ export const topMenuItems = [
         {
           label: {
             en: "Pairing Tables",
-            fi: "Pelitapaus-taulukot",
+            fi: "Paritustaulukkoja",
             zh: "配对表",
           },
           description: {
             en: "View pairing details",
-            fi: "Näytä paritustiedot",
+            fi: "Näytä miten paritetaan pelejä",
             zh: "查看配对详情",
           },
           href: "/pairing-tables",
@@ -401,3 +401,24 @@ export const bottomMenuItems = [
     },
   },
 ];
+
+export const topMenuKeys = topMenuItems.map((item) => item.key);
+
+export const findMenuKeyIndexCorrespondingToLocation = (
+  pathname: string,
+): number | null => {
+  // Normalize the pathname by removing the language prefix (e.g., /fi or /en)
+  const normalizedPathname = pathname.replace(/^\/[^/]+/, "");
+
+  for (const menuItem of topMenuItems) {
+    if (menuItem.topNavigationContent) {
+      for (const subItem of menuItem.topNavigationContent.items) {
+        if (normalizedPathname === subItem.href) {
+          return topMenuKeys.indexOf(menuItem.key);
+        }
+      }
+    }
+  }
+
+  return null;
+};

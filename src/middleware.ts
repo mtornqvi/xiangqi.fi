@@ -1,9 +1,9 @@
-import { NextRequest, NextResponse } from 'next/server';
-import { langs, defaultLang } from './app/config/languageConfig';
+import { NextRequest, NextResponse } from "next/server";
+import { langs, defaultLang } from "./app/config/languageConfig";
 
 const PUBLIC_FILE = /\.(.*)$/; // Regex to exclude public files like _next, static, etc.
 // Read the public URL from an environment variable
-const PUBLIC_URL = process.env.NEXT_PUBLIC_APP_URL ?? 'http://localhost:3000'; 
+const PUBLIC_URL = process.env.NEXT_PUBLIC_APP_URL ?? "http://localhost:3000";
 
 function getLang(request: NextRequest): string {
   const pathname = request.nextUrl.pathname;
@@ -20,8 +20,8 @@ export function middleware(request: NextRequest) {
 
   // Skip public files, API routes, or already localized routes
   if (
-    PUBLIC_FILE.test(pathname) || 
-    pathname.startsWith('/api') || 
+    PUBLIC_FILE.test(pathname) ||
+    pathname.startsWith("/api") ||
     langs.some((lang) => pathname.startsWith(`/${lang}`))
   ) {
     return NextResponse.next();
@@ -32,10 +32,10 @@ export function middleware(request: NextRequest) {
 
   // Use PUBLIC_URL for the redirect
   const redirectUrl = new URL(`/${lang}`, PUBLIC_URL);
-  
+
   return NextResponse.redirect(redirectUrl);
 }
 
 export const config = {
-  matcher: ['/((?!api|_next/static|_next/image|favicon.ico).*)'], // Apply middleware to all routes
+  matcher: ["/((?!api|_next/static|_next/image|favicon.ico).*)"], // Apply middleware to all routes
 };

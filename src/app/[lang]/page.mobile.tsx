@@ -1,9 +1,9 @@
 "use client";
 
 import React, { useState } from "react";
-import TopNavigation from "../components/mobile/TopNavigation";
-import BottomNavigation from "../components/mobile/BottomNavigation";
-import { topMenuItems } from "../config/mobileMenuConfig";
+import TopNavigation from "@/app/components/mobile/TopNavigation";
+import BottomNavigation from "@/app/components/mobile/BottomNavigation";
+import { topMenuItems, topMenuKeys } from "@/app/config/mobileMenuConfig";
 import { Lang } from "@/app/config/languageConfig";
 
 interface MobileUIProps {
@@ -11,7 +11,16 @@ interface MobileUIProps {
 }
 
 export const MobileUI: React.FC<MobileUIProps> = ({ lang }) => {
-  const [selectedMenuKey, setSelectedMenuKey] = useState("home");
+  // Load menukey from local storage
+  const storedMenuKey = localStorage.getItem("menukey") ?? "";
+
+  // Check if stored menu key is valid
+  const isValidMenuKey = topMenuKeys.includes(storedMenuKey);
+
+  const [selectedMenuKey, setSelectedMenuKey] = useState(
+    isValidMenuKey ? storedMenuKey : topMenuKeys[0],
+  );
+  const initialMenuKeyIndex = topMenuKeys.indexOf(selectedMenuKey);
 
   const handleNavigationChange = (key: string) => {
     setSelectedMenuKey(key);
@@ -23,11 +32,12 @@ export const MobileUI: React.FC<MobileUIProps> = ({ lang }) => {
 
   return (
     <>
-      <TopNavigation
-        content={selectedMenu?.topNavigationContent}
+      <TopNavigation content={selectedMenu?.topNavigationContent} lang={lang} />
+      <BottomNavigation
+        onChange={handleNavigationChange}
         lang={lang}
+        initialMenuKeyIndex={initialMenuKeyIndex}
       />
-      <BottomNavigation onChange={handleNavigationChange} lang={lang} />
     </>
   );
 };

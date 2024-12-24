@@ -1,49 +1,25 @@
-import Container from "@mui/material/Container";
-import Paper from "@mui/material/Paper";
-import Typography from "@mui/material/Typography";
-import Grid from "@mui/material/Grid";
-import { DisplayBoard } from "@/app/components/DisplayBoard";
-import { NavigationButtons } from "@/app/components/NavigationButtons";
-import { MoveList } from "@/app/components/MoveList";
-import { Notes } from "@/app/components/Notes";
+import { headers } from "next/headers";
+import MobileDetect from "mobile-detect";
+import { MobileUI } from "./page.mobile";
+import { DesktopUI } from "./page.desktop";
+import { Lang } from "@/app/config/languageConfig";
 
-// Note : switch to Grid2 once it is stable
+// In nextJS 15 params are always promises
+interface PageProps {
+  params: Promise<{
+    lang: Lang;
+  }>;
+}
 
-export default function Home() {
+export default async function Page({ params }: PageProps) {
+  // Note : It seems on docker, lang (e.g. fi) is handled correctly with route, not locale (e.g. fi-FI)
+  const { lang } = await params;
 
-  const moves = [
-    "C2=5",
-    "C8=4",
-  ];
+  const headersList = await headers();
+  const userAgent = headersList.get("user-agent") || "";
 
-  return (
-    <Container>
-      <Typography
-        variant="h4"
-        gutterBottom
-        sx={{
-          textAlign: {
-            xs: "center", // Center text on extra small screens
-            sm: "left", // Align text to the left on small and larger screens
-          },
-        }}
-      >
-        Xiangqi Openings
-      </Typography>
-      <Paper elevation={3}>
-        <Grid container justifyContent="center">
-          <Grid item xs={12} md={4}>
-            <DisplayBoard />
-            <NavigationButtons />
-          </Grid>
-          <Grid item xs={6} md={4}>
-            <MoveList moves={moves} />
-          </Grid>
-          <Grid item xs={6} md={4}>
-            <Notes />
-          </Grid>
-        </Grid>
-      </Paper>
-    </Container>
-  );
+  const md = new MobileDetect(userAgent);
+  const isMobile = Boolean(md.mobile());
+
+  return <>{isMobile ? <MobileUI lang={lang} /> : <DesktopUI />}</>;
 }

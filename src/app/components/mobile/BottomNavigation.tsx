@@ -29,10 +29,15 @@ const iconMap: Record<string, React.ReactNode> = {
 interface BottomNavProps {
   onChange: (key: string) => void;
   lang: Lang;
+  initialMenuKeyIndex: number;
 }
 
-const BottomNav: React.FC<BottomNavProps> = ({ onChange, lang }) => {
-  const [value, setValue] = React.useState(0);
+const BottomNav: React.FC<BottomNavProps> = ({
+  onChange,
+  lang,
+  initialMenuKeyIndex,
+}) => {
+  const [value, setValue] = React.useState(initialMenuKeyIndex);
 
   const handleValueChange = (
     _: React.SyntheticEvent,
