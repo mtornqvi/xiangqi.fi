@@ -21,5 +21,9 @@ export default async function Page({ params }: PageProps) {
   const md = new MobileDetect(userAgent);
   const isMobile = Boolean(md.mobile());
 
-  return <>{isMobile ? <MobileUI lang={lang} /> : <DesktopUI />}</>;
+  return (
+    <>
+      {isMobile ? <MobileUI lang={lang} /> : <DesktopUI />}
+    </>
+  )
 }

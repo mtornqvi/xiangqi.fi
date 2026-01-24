@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import TopNavigation from "@/app/components/mobile/TopNavigation";
 import BottomNavigation from "@/app/components/mobile/BottomNavigation";
 import { topMenuItems, topMenuKeys } from "@/app/config/mobileMenuConfig";
@@ -12,7 +12,15 @@ interface MobileUIProps {
 
 export const MobileUI: React.FC<MobileUIProps> = ({ lang }) => {
   // Load menukey from local storage
-  const storedMenuKey = localStorage.getItem("menukey") ?? "";
+  const [storedMenuKey, setStoredMenuKey] = useState<string>("");
+
+  useEffect(() => {
+    // Check if we are running in the browser
+    if (typeof window !== "undefined") {
+      const menuKey = localStorage.getItem("menukey") ?? "";
+      setStoredMenuKey(menuKey);
+    }
+  }, []);  
 
   // Check if stored menu key is valid
   const isValidMenuKey = topMenuKeys.includes(storedMenuKey);

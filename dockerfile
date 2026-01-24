@@ -1,8 +1,8 @@
 # Stage 1: Build the application
-FROM node:22 AS builder-stage
+FROM node:22.13.1 AS builder-stage
 
-# Install pnpm globally
-RUN corepack enable && corepack prepare pnpm@latest --activate
+# Install pnpm globally via npm (avoiding corepack signature issues)
+RUN npm install -g pnpm@10.28.1
 
 # Set the working directory for building
 WORKDIR /app-build
@@ -20,10 +20,10 @@ COPY . .
 RUN pnpm build
 
 # Stage 2: Create a lightweight production image
-FROM node:22-alpine
+FROM node:22.13.1-alpine
 
-# Install pnpm globally
-RUN corepack enable && corepack prepare pnpm@latest --activate
+# Install pnpm globally via npm (avoiding corepack signature issues)
+RUN npm install -g pnpm@10.28.1
 
 # Set the working directory at root level for production
 WORKDIR /

@@ -3,13 +3,27 @@ import Image from "next/image";
 import { pieceImages } from "@/app/assets/pieceImages";
 import { defaultFen } from "@/app/assets/defaultFen";
 import { parseFen } from "@/app/utils/parseFen";
+import { isValidXiangqiFEN } from "@/app/utils/validateFen";
 
 interface DisplayBoardProps {
   inputFen?: string;
 }
 
 export const DisplayBoard = ({ inputFen }: DisplayBoardProps) => {
-  const fen = inputFen ?? defaultFen;
+
+  let fen = defaultFen;
+
+  // To avoid thrown errors, using try-catch
+  try {
+    // Check if inputFen is a valid Xiangqi FEN
+    if (inputFen && isValidXiangqiFEN(inputFen)) {
+      fen = inputFen;
+    }
+  } catch (error) {
+    console.error(error);
+    
+  }
+  
   const boardGrid = parseFen(fen);
 
   // Constants for base sizes (original dimensions)
